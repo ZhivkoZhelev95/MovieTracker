@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿
+using Microsoft.AspNetCore.Identity;
 
 namespace MovieTracker.Models
 {
@@ -6,5 +7,8 @@ namespace MovieTracker.Models
     {
         public ICollection<Watchlist> Watchlists { get; set; }
             = new List<Watchlist>();
+
+        public ICollection<Review> Reviews { get; set; }
+            = new List<Review>();
     }
 }

@@ -738,6 +738,42 @@ namespace MovieTracker.Migrations
                         });
                 });
 
+            modelBuilder.Entity("MovieTracker.Models.Review", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Content")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("MovieId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Rating")
+                        .HasColumnType("int");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("MovieId");
+
+                    b.HasIndex("UserId", "MovieId")
+                        .IsUnique();
+
+                    b.ToTable("Reviews");
+                });
+
             modelBuilder.Entity("MovieTracker.Models.Watchlist", b =>
                 {
                     b.Property<int>("Id")
@@ -839,6 +875,25 @@ namespace MovieTracker.Migrations
                     b.Navigation("Genre");
                 });
 
+            modelBuilder.Entity("MovieTracker.Models.Review", b =>
+                {
+                    b.HasOne("MovieTracker.Models.Movie", "Movie")
+                        .WithMany("Reviews")
+                        .HasForeignKey("MovieId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("MovieTracker.Models.ApplicationUser", "User")
+                        .WithMany("Reviews")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Movie");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("MovieTracker.Models.Watchlist", b =>
                 {
                     b.HasOne("MovieTracker.Models.Movie", "Movie")
@@ -860,6 +915,8 @@ namespace MovieTracker.Migrations
 
             modelBuilder.Entity("MovieTracker.Models.ApplicationUser", b =>
                 {
+                    b.Navigation("Reviews");
+
                     b.Navigation("Watchlists");
                 });
 
@@ -875,6 +932,8 @@ namespace MovieTracker.Migrations
 
             modelBuilder.Entity("MovieTracker.Models.Movie", b =>
                 {
+                    b.Navigation("Reviews");
+
                     b.Navigation("Watchlists");
                 });
 #pragma warning restore 612, 618

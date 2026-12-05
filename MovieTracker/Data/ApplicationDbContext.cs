@@ -15,6 +15,7 @@ namespace MovieTracker.Data
         public DbSet<Genre> Genres { get; set; }
         public DbSet<Director> Directors { get; set; }
         public DbSet<Watchlist> Watchlists { get; set; }
+        public DbSet<Review> Reviews { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -35,6 +36,23 @@ namespace MovieTracker.Data
             
             modelBuilder.Entity<Watchlist>()
                 .HasIndex(w => new { w.UserId, w.MovieId })
+                .IsUnique();
+            
+            modelBuilder.Entity<Review>()
+                .HasOne(r => r.User)
+                .WithMany(u => u.Reviews)
+                .HasForeignKey(r => r.UserId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<Review>()
+                .HasOne(r => r.Movie)
+                .WithMany(m => m.Reviews)
+                .HasForeignKey(r => r.MovieId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            
+            modelBuilder.Entity<Review>()
+                .HasIndex(r => new { r.UserId, r.MovieId })
                 .IsUnique();
 
             modelBuilder.Entity<Genre>().HasData(
