@@ -45,5 +45,8 @@ namespace MovieTracker.Models
 
         [ValidateNever]
         public Director Director { get; set; } = null!;
+
+        public ICollection<Watchlist> Watchlists { get; set; }
+            = new List<Watchlist>();
     }
 }
