@@ -2,6 +2,7 @@
 
 @{
     ViewData["Title"] = "My Movies";
+    bool isAdmin = User.IsInRole("Administrator");
 }
 
 <div class="d-flex justify-content-between align-items-center mb-4">
@@ -12,20 +13,31 @@
         </p>
     </div>
 
-    <a asp-action="Create" class="btn btn-danger">
-        + Add Movie
-    </a>
+    @if (isAdmin)
+    {
+        <a asp-action="Create" class="btn btn-danger">
+            + Add Movie
+        </a>
+    }
 </div>
 
 @if (!Model.Any())
 {
     <div class="alert alert-secondary text-center">
         <h4>Your collection is empty!</h4>
-        <p>Start building your movie collection today.</p>
 
-        <a asp-action="Create" class="btn btn-danger">
-            Add Your First Movie
-        </a>
+        @if (isAdmin)
+        {
+            <p>Start building your movie collection today.</p>
+
+            <a asp-action="Create" class="btn btn-danger">
+                Add Your First Movie
+            </a>
+        }
+        else
+        {
+            <p>There are currently no movies available.</p>
+        }
     </div>
 }
 else
@@ -98,17 +110,20 @@ else
                             Details
                         </a>
 
-                        <a asp-action="Edit"
-                           asp-route-id="@movie.Id"
-                           class="btn btn-outline-warning btn-sm flex-fill">
-                            Edit
-                        </a>
+                        @if (isAdmin)
+                        {
+                            <a asp-action="Edit"
+                               asp-route-id="@movie.Id"
+                               class="btn btn-outline-warning btn-sm flex-fill">
+                                Edit
+                            </a>
 
-                        <a asp-action="Delete"
-                           asp-route-id="@movie.Id"
-                           class="btn btn-outline-danger btn-sm flex-fill">
-                            Delete
-                        </a>
+                            <a asp-action="Delete"
+                               asp-route-id="@movie.Id"
+                               class="btn btn-outline-danger btn-sm flex-fill">
+                                Delete
+                            </a>
+                        }
 
                     </div>
 

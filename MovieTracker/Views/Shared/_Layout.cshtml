@@ -18,6 +18,7 @@
             <div class="container">
 
                 <a class="navbar-brand fw-bold text-danger"
+                   asp-area=""
                    asp-controller="Home"
                    asp-action="Index">
                     🎬 MovieTracker
@@ -39,6 +40,7 @@
 
                         <li class="nav-item">
                             <a class="nav-link"
+                               asp-area=""
                                asp-controller="Home"
                                asp-action="Index">
                                 Home
@@ -47,25 +49,31 @@
 
                         <li class="nav-item">
                             <a class="nav-link"
+                               asp-area=""
                                asp-controller="Movies"
                                asp-action="Index">
                                 All Movies
                             </a>
                         </li>
 
-                        <li class="nav-item">
-                            <a class="nav-link"
-                               asp-controller="Movies"
-                               asp-action="Create">
-                                Add Movie
-                            </a>
-                        </li>
+                        @if (User.IsInRole("Administrator"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                   asp-area=""
+                                   asp-controller="Movies"
+                                   asp-action="Create">
+                                    Add Movie
+                                </a>
+                            </li>
+                        }
 
                         <li class="nav-item">
                             <a class="nav-link"
                                asp-area=""
                                asp-controller="Home"
-                               asp-action="About">About
+                               asp-action="About">
+                                About
                             </a>
                         </li>
 

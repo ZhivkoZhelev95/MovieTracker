@@ -1,9 +1,9 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using MovieTracker.Data;
 using MovieTracker.Models;
-
 
 namespace MovieTracker.Controllers
 {
@@ -23,10 +23,10 @@ namespace MovieTracker.Controllers
                 .Include(m => m.Director)
                 .ToListAsync();
 
-
-
             return View(movies);
         }
+
+        [Authorize(Roles = "Administrator")]
         [HttpGet]
         public async Task<IActionResult> Create()
         {
@@ -44,11 +44,12 @@ namespace MovieTracker.Controllers
 
             return View();
         }
+
+        [Authorize(Roles = "Administrator")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(Movie movie)
         {
-
             if (ModelState.IsValid)
             {
                 _context.Movies.Add(movie);
@@ -56,6 +57,7 @@ namespace MovieTracker.Controllers
 
                 return RedirectToAction(nameof(Index));
             }
+
             ViewBag.Genres = new SelectList(
                 await _context.Genres.ToListAsync(),
                 "Id",
@@ -70,9 +72,10 @@ namespace MovieTracker.Controllers
                 movie.DirectorId
             );
 
-
             return View(movie);
         }
+
+        [Authorize(Roles = "Administrator")]
         [HttpGet]
         public async Task<IActionResult> Edit(int id)
         {
@@ -84,13 +87,23 @@ namespace MovieTracker.Controllers
             }
 
             ViewBag.Genres = new SelectList(
-                await _context.Genres.ToListAsync(), "Id", "Name");
+                await _context.Genres.ToListAsync(),
+                "Id",
+                "Name",
+                movie.GenreId
+            );
 
             ViewBag.Directors = new SelectList(
-                await _context.Directors.ToListAsync(), "Id", "Name");
+                await _context.Directors.ToListAsync(),
+                "Id",
+                "Name",
+                movie.DirectorId
+            );
 
             return View(movie);
         }
+
+        [Authorize(Roles = "Administrator")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, Movie movie)
@@ -128,7 +141,7 @@ namespace MovieTracker.Controllers
                 "Id",
                 "Name",
                 movie.GenreId
-);
+            );
 
             ViewBag.Directors = new SelectList(
                 await _context.Directors.ToListAsync(),
@@ -139,6 +152,8 @@ namespace MovieTracker.Controllers
 
             return View(movie);
         }
+
+        [Authorize(Roles = "Administrator")]
         [HttpGet]
         public async Task<IActionResult> Delete(int id)
         {
@@ -154,6 +169,8 @@ namespace MovieTracker.Controllers
 
             return View(movie);
         }
+
+        [Authorize(Roles = "Administrator")]
         [HttpPost]
         [ActionName("Delete")]
         [ValidateAntiForgeryToken]
@@ -171,6 +188,7 @@ namespace MovieTracker.Controllers
 
             return RedirectToAction(nameof(Index));
         }
+
         [HttpGet]
         public async Task<IActionResult> Details(int id)
         {
@@ -186,6 +204,5 @@ namespace MovieTracker.Controllers
 
             return View(movie);
         }
-
     }
 }

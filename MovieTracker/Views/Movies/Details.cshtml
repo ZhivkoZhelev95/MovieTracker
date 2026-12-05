@@ -2,6 +2,7 @@
 
 @{
     ViewData["Title"] = "Movie Details";
+    bool isAdmin = User.IsInRole("Administrator");
 }
 
 <div class="container mt-4">
@@ -34,18 +35,23 @@
             <p>@Model.Description</p>
 
             <div class="mt-4">
-                <a asp-controller="Movies"
-                   asp-action="Edit"
-                   asp-route-id="@Model.Id"
-                   class="btn btn-warning">
-                    Edit Movie
-                </a>
+
+                @if (isAdmin)
+                {
+                    <a asp-controller="Movies"
+                       asp-action="Edit"
+                       asp-route-id="@Model.Id"
+                       class="btn btn-warning">
+                        Edit Movie
+                    </a>
+                }
 
                 <a asp-controller="Movies"
                    asp-action="Index"
                    class="btn btn-secondary">
                     Back to Movies
                 </a>
+
             </div>
         </div>
     </div>
