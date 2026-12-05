@@ -1,27 +1,23 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.EntityFrameworkCore;
-using MovieTracker.Data;
 using MovieTracker.Models;
+using MovieTracker.Services.Interfaces;
 
 namespace MovieTracker.Controllers
 {
     public class MoviesController : Controller
     {
-        private readonly ApplicationDbContext _context;
+        private readonly IMovieService _movieService;
 
-        public MoviesController(ApplicationDbContext context)
+        public MoviesController(IMovieService movieService)
         {
-            _context = context;
+            _movieService = movieService;
         }
 
         public async Task<IActionResult> Index()
         {
-            var movies = await _context.Movies
-                .Include(m => m.Genre)
-                .Include(m => m.Director)
-                .ToListAsync();
+            var movies = await _movieService.GetAllAsync();
 
             return View(movies);
         }
@@ -30,17 +26,7 @@ namespace MovieTracker.Controllers
         [HttpGet]
         public async Task<IActionResult> Create()
         {
-            ViewBag.Genres = new SelectList(
-                await _context.Genres.ToListAsync(),
-                "Id",
-                "Name"
-            );
-
-            ViewBag.Directors = new SelectList(
-                await _context.Directors.ToListAsync(),
-                "Id",
-                "Name"
-            );
+            await LoadDropdownsAsync();
 
             return View();
         }
@@ -52,23 +38,13 @@ namespace MovieTracker.Controllers
         {
             if (ModelState.IsValid)
             {
-                _context.Movies.Add(movie);
-                await _context.SaveChangesAsync();
+                await _movieService.CreateAsync(movie);
 
                 return RedirectToAction(nameof(Index));
             }
 
-            ViewBag.Genres = new SelectList(
-                await _context.Genres.ToListAsync(),
-                "Id",
-                "Name",
-                movie.GenreId
-            );
-
-            ViewBag.Directors = new SelectList(
-                await _context.Directors.ToListAsync(),
-                "Id",
-                "Name",
+            await LoadDropdownsAsync(
+                movie.GenreId,
                 movie.DirectorId
             );
 
@@ -79,24 +55,15 @@ namespace MovieTracker.Controllers
         [HttpGet]
         public async Task<IActionResult> Edit(int id)
         {
-            var movie = await _context.Movies.FindAsync(id);
+            var movie = await _movieService.GetByIdAsync(id);
 
             if (movie == null)
             {
                 return NotFound();
             }
 
-            ViewBag.Genres = new SelectList(
-                await _context.Genres.ToListAsync(),
-                "Id",
-                "Name",
-                movie.GenreId
-            );
-
-            ViewBag.Directors = new SelectList(
-                await _context.Directors.ToListAsync(),
-                "Id",
-                "Name",
+            await LoadDropdownsAsync(
+                movie.GenreId,
                 movie.DirectorId
             );
 
@@ -115,38 +82,19 @@ namespace MovieTracker.Controllers
 
             if (ModelState.IsValid)
             {
-                var existingMovie = await _context.Movies.FindAsync(id);
+                bool updated = await _movieService
+                    .UpdateAsync(id, movie);
 
-                if (existingMovie == null)
+                if (!updated)
                 {
                     return NotFound();
                 }
 
-                existingMovie.Title = movie.Title;
-                existingMovie.Description = movie.Description;
-                existingMovie.ReleaseYear = movie.ReleaseYear;
-                existingMovie.Rating = movie.Rating;
-                existingMovie.ImageUrl = movie.ImageUrl;
-                existingMovie.IsWatched = movie.IsWatched;
-                existingMovie.GenreId = movie.GenreId;
-                existingMovie.DirectorId = movie.DirectorId;
-
-                await _context.SaveChangesAsync();
-
                 return RedirectToAction(nameof(Index));
             }
 
-            ViewBag.Genres = new SelectList(
-                await _context.Genres.ToListAsync(),
-                "Id",
-                "Name",
-                movie.GenreId
-            );
-
-            ViewBag.Directors = new SelectList(
-                await _context.Directors.ToListAsync(),
-                "Id",
-                "Name",
+            await LoadDropdownsAsync(
+                movie.GenreId,
                 movie.DirectorId
             );
 
@@ -157,10 +105,7 @@ namespace MovieTracker.Controllers
         [HttpGet]
         public async Task<IActionResult> Delete(int id)
         {
-            var movie = await _context.Movies
-                .Include(m => m.Genre)
-                .Include(m => m.Director)
-                .FirstOrDefaultAsync(m => m.Id == id);
+            var movie = await _movieService.GetByIdAsync(id);
 
             if (movie == null)
             {
@@ -176,15 +121,12 @@ namespace MovieTracker.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            var movie = await _context.Movies.FindAsync(id);
+            bool deleted = await _movieService.DeleteAsync(id);
 
-            if (movie == null)
+            if (!deleted)
             {
                 return NotFound();
             }
-
-            _context.Movies.Remove(movie);
-            await _context.SaveChangesAsync();
 
             return RedirectToAction(nameof(Index));
         }
@@ -192,10 +134,7 @@ namespace MovieTracker.Controllers
         [HttpGet]
         public async Task<IActionResult> Details(int id)
         {
-            var movie = await _context.Movies
-                .Include(m => m.Genre)
-                .Include(m => m.Director)
-                .FirstOrDefaultAsync(m => m.Id == id);
+            var movie = await _movieService.GetByIdAsync(id);
 
             if (movie == null)
             {
@@ -203,6 +142,25 @@ namespace MovieTracker.Controllers
             }
 
             return View(movie);
+        }
+
+        private async Task LoadDropdownsAsync(
+            int? genreId = null,
+            int? directorId = null)
+        {
+            ViewBag.Genres = new SelectList(
+                await _movieService.GetGenresAsync(),
+                "Id",
+                "Name",
+                genreId
+            );
+
+            ViewBag.Directors = new SelectList(
+                await _movieService.GetDirectorsAsync(),
+                "Id",
+                "Name",
+                directorId
+            );
         }
     }
 }
