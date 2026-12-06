@@ -55,6 +55,7 @@
                                 All Movies
                             </a>
                         </li>
+
                         @if (User.Identity?.IsAuthenticated == true)
                         {
                             <li class="nav-item">
@@ -66,6 +67,7 @@
                                 </a>
                             </li>
                         }
+
                         @if (User.IsInRole("Administrator"))
                         {
                             <li class="nav-item">
@@ -74,6 +76,15 @@
                                    asp-controller="Movies"
                                    asp-action="Create">
                                     Add Movie
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link text-warning fw-bold"
+                                   asp-area="Admin"
+                                   asp-controller="Dashboard"
+                                   asp-action="Index">
+                                    Admin Dashboard
                                 </a>
                             </li>
                         }
@@ -89,7 +100,7 @@
 
                     </ul>
 
-                    <partial name="_LoginPartial" />
+                    <partial name="~/Views/Shared/_LoginPartial.cshtml" />
 
                 </div>
             </div>

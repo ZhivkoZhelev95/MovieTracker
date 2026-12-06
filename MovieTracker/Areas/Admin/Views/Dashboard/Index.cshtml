@@ -1,0 +1,46 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-5">
+
+    <h1 class="display-5 fw-bold text-danger mb-3">
+        Administrator Dashboard
+    </h1>
+
+    <p class="lead text-secondary">
+        Welcome to the MovieTracker administration panel.
+    </p>
+
+    <hr class="border-secondary" />
+
+    <div class="card bg-black text-light border-secondary p-4">
+
+        <h3>Movie Management</h3>
+
+        <p class="text-secondary">
+            Manage the MovieTracker movie collection.
+        </p>
+
+        <div class="d-flex gap-3 flex-wrap">
+
+            <a asp-area=""
+               asp-controller="Movies"
+               asp-action="Index"
+               class="btn btn-outline-light">
+                Manage Movies
+            </a>
+
+            <a asp-area=""
+               asp-controller="Movies"
+               asp-action="Create"
+               class="btn btn-danger">
+                + Add New Movie
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
