@@ -55,7 +55,17 @@
                                 All Movies
                             </a>
                         </li>
-
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                   asp-area=""
+                                   asp-controller="Watchlist"
+                                   asp-action="Index">
+                                    My Watchlist
+                                </a>
+                            </li>
+                        }
                         @if (User.IsInRole("Administrator"))
                         {
                             <li class="nav-item">

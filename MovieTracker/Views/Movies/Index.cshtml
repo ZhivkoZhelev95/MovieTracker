@@ -3,13 +3,14 @@
 @{
     ViewData["Title"] = "My Movies";
     bool isAdmin = User.IsInRole("Administrator");
+    bool isAuthenticated = User.Identity?.IsAuthenticated == true;
 }
 
 <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
         <h1 class="fw-bold">🎬 My Movie Collection</h1>
         <p class="text-secondary">
-            Keep track of the movies you've watched and want to watch.
+            Browse movies and add your favourites to your personal watchlist.
         </p>
     </div>
 
@@ -87,42 +88,51 @@ else
                             ⭐ <strong>Rating:</strong> @movie.Rating / 10
                         </p>
 
-                        @if (movie.IsWatched)
-                        {
-                            <span class="badge bg-success">
-                                ✓ Watched
-                            </span>
-                        }
-                        else
-                        {
-                            <span class="badge bg-warning text-dark">
-                                Not Watched
-                            </span>
-                        }
-
                     </div>
 
-                    <div class="card-footer bg-black border-secondary d-flex justify-content-center gap-1 p-2">
+                    <div class="card-footer bg-black border-secondary d-flex flex-column gap-2 p-2">
 
                         <a asp-action="Details"
                            asp-route-id="@movie.Id"
-                           class="btn btn-outline-info btn-sm flex-fill">
+                           class="btn btn-outline-info btn-sm">
                             Details
                         </a>
 
+                        @if (isAuthenticated)
+                        {
+                            <form asp-controller="Watchlist"
+                                  asp-action="Add"
+                                  method="post">
+
+                                <input type="hidden"
+                                       name="movieId"
+                                       value="@movie.Id" />
+
+                                <button type="submit"
+                                        class="btn btn-outline-success btn-sm w-100">
+                                    + Watchlist
+                                </button>
+
+                            </form>
+                        }
+
                         @if (isAdmin)
                         {
-                            <a asp-action="Edit"
-                               asp-route-id="@movie.Id"
-                               class="btn btn-outline-warning btn-sm flex-fill">
-                                Edit
-                            </a>
+                            <div class="d-flex gap-1">
 
-                            <a asp-action="Delete"
-                               asp-route-id="@movie.Id"
-                               class="btn btn-outline-danger btn-sm flex-fill">
-                                Delete
-                            </a>
+                                <a asp-action="Edit"
+                                   asp-route-id="@movie.Id"
+                                   class="btn btn-outline-warning btn-sm flex-fill">
+                                    Edit
+                                </a>
+
+                                <a asp-action="Delete"
+                                   asp-route-id="@movie.Id"
+                                   class="btn btn-outline-danger btn-sm flex-fill">
+                                    Delete
+                                </a>
+
+                            </div>
                         }
 
                     </div>
