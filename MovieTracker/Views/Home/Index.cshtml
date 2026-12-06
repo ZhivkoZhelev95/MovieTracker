@@ -1,5 +1,8 @@
 ﻿@{
     ViewData["Title"] = "Home";
+
+    bool isAdmin = User.IsInRole("Administrator");
+    bool isAuthenticated = User.Identity?.IsAuthenticated == true;
 }
 
 <div class="text-center py-5">
@@ -9,11 +12,11 @@
     </h1>
 
     <p class="lead text-secondary mb-4">
-        Your personal space to organize, rate, and track your favorite movies.
+        Your personal space to discover, review, and track your favorite movies.
     </p>
 
     <p class="fs-5 mb-4">
-        Build your own movie collection, discover what you've watched,
+        Build your personal watchlist, share your movie reviews,
         and keep track of the movies you still want to see.
     </p>
 
@@ -22,14 +25,35 @@
         <a asp-controller="Movies"
            asp-action="Index"
            class="btn btn-danger btn-lg px-4">
-            🎞️ Explore My Movies
+            🎞️ Explore Movies
         </a>
 
-        <a asp-controller="Movies"
-           asp-action="Create"
-           class="btn btn-outline-light btn-lg px-4">
-            + Add New Movie
-        </a>
+        @if (isAuthenticated)
+        {
+            <a asp-controller="Watchlist"
+               asp-action="Index"
+               class="btn btn-outline-success btn-lg px-4">
+                ✓ My Watchlist
+            </a>
+        }
+
+        @if (isAdmin)
+        {
+            <a asp-controller="Movies"
+               asp-action="Create"
+               class="btn btn-outline-light btn-lg px-4">
+                + Add New Movie
+            </a>
+        }
+
+        @if (!isAuthenticated)
+        {
+            <a asp-area="Identity"
+               asp-page="/Account/Register"
+               class="btn btn-outline-light btn-lg px-4">
+                Create Account
+            </a>
+        }
 
     </div>
 
@@ -42,11 +66,11 @@
 
             <div class="card-body">
                 <h2 class="mb-3">🎥</h2>
-                <h4 class="fw-bold">Organize Movies</h4>
+                <h4 class="fw-bold">Discover Movies</h4>
 
                 <p class="text-secondary">
-                    Keep all your favorite movies organized
-                    in one personal collection.
+                    Explore our movie collection and discover
+                    your next favorite movie.
                 </p>
             </div>
 
@@ -58,11 +82,11 @@
 
             <div class="card-body">
                 <h2 class="mb-3">⭐</h2>
-                <h4 class="fw-bold">Rate Your Favorites</h4>
+                <h4 class="fw-bold">Rate and Review</h4>
 
                 <p class="text-secondary">
-                    Give movies a rating and remember
-                    which ones you enjoyed the most.
+                    Share your opinions, rate your favorite movies,
+                    and discover community reviews.
                 </p>
             </div>
 
@@ -77,8 +101,8 @@
                 <h4 class="fw-bold">Track Your Watchlist</h4>
 
                 <p class="text-secondary">
-                    Mark movies as watched or keep them
-                    on your list for later.
+                    Build your personal watchlist, mark movies
+                    as watched, and save movies for later.
                 </p>
             </div>
 

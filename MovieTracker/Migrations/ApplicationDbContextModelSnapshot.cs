@@ -472,9 +472,6 @@ namespace MovieTracker.Migrations
                     b.Property<string>("ImageUrl")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<bool>("IsWatched")
-                        .HasColumnType("bit");
-
                     b.Property<decimal>("Rating")
                         .HasPrecision(4, 2)
                         .HasColumnType("decimal(4,2)");
@@ -503,7 +500,6 @@ namespace MovieTracker.Migrations
                             DirectorId = 1,
                             GenreId = 1,
                             ImageUrl = "https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg",
-                            IsWatched = true,
                             Rating = 9.0m,
                             ReleaseYear = 2008,
                             Title = "The Dark Knight"
@@ -515,7 +511,6 @@ namespace MovieTracker.Migrations
                             DirectorId = 1,
                             GenreId = 5,
                             ImageUrl = "https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg",
-                            IsWatched = true,
                             Rating = 8.7m,
                             ReleaseYear = 2014,
                             Title = "Interstellar"
@@ -527,7 +522,6 @@ namespace MovieTracker.Migrations
                             DirectorId = 1,
                             GenreId = 5,
                             ImageUrl = "https://image.tmdb.org/t/p/w500/pIkRyD18kl4FhoCNQuWxWu5cBLM.jpg",
-                            IsWatched = true,
                             Rating = 8.8m,
                             ReleaseYear = 2010,
                             Title = "Inception"
@@ -539,7 +533,6 @@ namespace MovieTracker.Migrations
                             DirectorId = 1,
                             GenreId = 3,
                             ImageUrl = "https://image.tmdb.org/t/p/w500/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg",
-                            IsWatched = false,
                             Rating = 8.6m,
                             ReleaseYear = 2023,
                             Title = "Oppenheimer"
@@ -551,7 +544,6 @@ namespace MovieTracker.Migrations
                             DirectorId = 3,
                             GenreId = 3,
                             ImageUrl = "https://image.tmdb.org/t/p/w500/d5iIlFn5s0ImszYzBPb8JPIfbXD.jpg",
-                            IsWatched = true,
                             Rating = 8.9m,
                             ReleaseYear = 1994,
                             Title = "Pulp Fiction"
@@ -563,7 +555,6 @@ namespace MovieTracker.Migrations
                             DirectorId = 3,
                             GenreId = 1,
                             ImageUrl = "https://image.tmdb.org/t/p/w500/7oWY8VDWW7thTzWh3OKYRkWUlD5.jpg",
-                            IsWatched = false,
                             Rating = 8.5m,
                             ReleaseYear = 2012,
                             Title = "Django Unchained"
@@ -575,7 +566,6 @@ namespace MovieTracker.Migrations
                             DirectorId = 7,
                             GenreId = 3,
                             ImageUrl = "https://image.tmdb.org/t/p/w500/3bhkrj58Vtu7enYsRolD1fZdja1.jpg",
-                            IsWatched = true,
                             Rating = 9.2m,
                             ReleaseYear = 1972,
                             Title = "The Godfather"
@@ -587,7 +577,6 @@ namespace MovieTracker.Migrations
                             DirectorId = 4,
                             GenreId = 3,
                             ImageUrl = "https://image.tmdb.org/t/p/w500/aKuFiU82s5ISJpGZp7YkIr3kCUd.jpg",
-                            IsWatched = true,
                             Rating = 8.7m,
                             ReleaseYear = 1990,
                             Title = "Goodfellas"
@@ -599,7 +588,6 @@ namespace MovieTracker.Migrations
                             DirectorId = 4,
                             GenreId = 2,
                             ImageUrl = "https://image.tmdb.org/t/p/w500/34m2tygAYBGqA9MXKhRDtzYd4MR.jpg",
-                            IsWatched = false,
                             Rating = 8.2m,
                             ReleaseYear = 2013,
                             Title = "The Wolf of Wall Street"
@@ -611,7 +599,6 @@ namespace MovieTracker.Migrations
                             DirectorId = 12,
                             GenreId = 9,
                             ImageUrl = "https://image.tmdb.org/t/p/w500/rCzpDGLbOoPwLjy3OAm5NUPOTrC.jpg",
-                            IsWatched = true,
                             Rating = 9.0m,
                             ReleaseYear = 2003,
                             Title = "The Lord of the Rings: The Return of the King"
@@ -623,7 +610,6 @@ namespace MovieTracker.Migrations
                             DirectorId = 12,
                             GenreId = 9,
                             ImageUrl = "https://image.tmdb.org/t/p/w500/6oom5QYQ2yQTMJIbnvbkBL9cHo6.jpg",
-                            IsWatched = true,
                             Rating = 8.8m,
                             ReleaseYear = 2001,
                             Title = "The Lord of the Rings: The Fellowship of the Ring"
@@ -635,7 +621,6 @@ namespace MovieTracker.Migrations
                             DirectorId = 5,
                             GenreId = 8,
                             ImageUrl = "https://image.tmdb.org/t/p/w500/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg",
-                            IsWatched = true,
                             Rating = 7.9m,
                             ReleaseYear = 1997,
                             Title = "Titanic"
@@ -647,7 +632,6 @@ namespace MovieTracker.Migrations
                             DirectorId = 5,
                             GenreId = 5,
                             ImageUrl = "https://image.tmdb.org/t/p/w500/kyeqWdyUXW608qlYkRqosgbbJyK.jpg",
-                            IsWatched = false,
                             Rating = 7.9m,
                             ReleaseYear = 2009,
                             Title = "Avatar"
@@ -659,7 +643,6 @@ namespace MovieTracker.Migrations
                             DirectorId = 10,
                             GenreId = 1,
                             ImageUrl = "https://image.tmdb.org/t/p/w500/ty8TGRuvJLPUmAR1H1nRIsgwvim.jpg",
-                            IsWatched = true,
                             Rating = 8.5m,
                             ReleaseYear = 2000,
                             Title = "Gladiator"
@@ -671,7 +654,6 @@ namespace MovieTracker.Migrations
                             DirectorId = 10,
                             GenreId = 4,
                             ImageUrl = "https://image.tmdb.org/t/p/w500/vfrQk5IPloGg1v9Rzbh2Eg3VGyM.jpg",
-                            IsWatched = false,
                             Rating = 8.5m,
                             ReleaseYear = 1979,
                             Title = "Alien"
@@ -683,7 +665,6 @@ namespace MovieTracker.Migrations
                             DirectorId = 11,
                             GenreId = 6,
                             ImageUrl = "https://image.tmdb.org/t/p/w500/191nKfP0ehp3uIvWqgPbFmI4lv9.jpg",
-                            IsWatched = true,
                             Rating = 8.6m,
                             ReleaseYear = 1995,
                             Title = "Se7en"
@@ -695,7 +676,6 @@ namespace MovieTracker.Migrations
                             DirectorId = 11,
                             GenreId = 3,
                             ImageUrl = "https://image.tmdb.org/t/p/w500/pB8BM7pdSp6B6Ih7QZ4DrQ3PmJK.jpg",
-                            IsWatched = true,
                             Rating = 8.8m,
                             ReleaseYear = 1999,
                             Title = "Fight Club"
@@ -707,7 +687,6 @@ namespace MovieTracker.Migrations
                             DirectorId = 13,
                             GenreId = 5,
                             ImageUrl = "https://image.tmdb.org/t/p/w500/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg",
-                            IsWatched = false,
                             Rating = 8.5m,
                             ReleaseYear = 2024,
                             Title = "Dune: Part Two"
@@ -719,7 +698,6 @@ namespace MovieTracker.Migrations
                             DirectorId = 19,
                             GenreId = 7,
                             ImageUrl = "https://image.tmdb.org/t/p/w500/39wmItIWsg5sZMyRUHLkWBcuVCM.jpg",
-                            IsWatched = true,
                             Rating = 8.6m,
                             ReleaseYear = 2001,
                             Title = "Spirited Away"
@@ -731,7 +709,6 @@ namespace MovieTracker.Migrations
                             DirectorId = 14,
                             GenreId = 2,
                             ImageUrl = "https://image.tmdb.org/t/p/w500/eWdyYQreja6JGCzqHWXpWHDrrPo.jpg",
-                            IsWatched = false,
                             Rating = 8.1m,
                             ReleaseYear = 2014,
                             Title = "The Grand Budapest Hotel"

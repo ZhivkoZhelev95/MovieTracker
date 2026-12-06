@@ -30,7 +30,7 @@ namespace MovieTracker.Models
         [Url(ErrorMessage = "Please enter a valid image URL.")]
         public string? ImageUrl { get; set; }
 
-        public bool IsWatched { get; set; }
+        
 
         [Range(1, int.MaxValue,
             ErrorMessage = "Please select a genre.")]

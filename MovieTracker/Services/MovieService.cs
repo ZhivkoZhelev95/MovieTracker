@@ -41,7 +41,7 @@ namespace MovieTracker.Services
                 ReleaseYear = movie.ReleaseYear,
                 Rating = movie.Rating,
                 ImageUrl = movie.ImageUrl,
-                IsWatched = movie.IsWatched,
+                
                 GenreId = movie.GenreId,
                 DirectorId = movie.DirectorId
             };
@@ -64,7 +64,7 @@ namespace MovieTracker.Services
             existingMovie.ReleaseYear = movie.ReleaseYear;
             existingMovie.Rating = movie.Rating;
             existingMovie.ImageUrl = movie.ImageUrl;
-            existingMovie.IsWatched = movie.IsWatched;
+            
             existingMovie.GenreId = movie.GenreId;
             existingMovie.DirectorId = movie.DirectorId;
 
