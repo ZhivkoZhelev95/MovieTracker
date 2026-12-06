@@ -26,8 +26,25 @@ namespace MovieTracker.Controllers
             string? searchTerm,
             int? genreId,
             int? directorId,
-            string? sortOrder)
+            string? sortOrder,
+            int page = 1)
         {
+            const int pageSize = 10;
+
+            var result = await _movieService.GetFilteredAsync(
+                searchTerm,
+                genreId,
+                directorId,
+                sortOrder,
+                page,
+                pageSize);
+
+            int totalPages = Math.Max(1,
+                (int)Math.Ceiling(
+                    (double)result.TotalMovies / pageSize));
+
+            page = Math.Clamp(page, 1, totalPages);
+
             var model = new MovieFilterViewModel
             {
                 SearchTerm = searchTerm,
@@ -35,15 +52,15 @@ namespace MovieTracker.Controllers
                 DirectorId = directorId,
                 SortOrder = sortOrder ?? "title_asc",
 
-                Movies = await _movieService.GetFilteredAsync(
-                    searchTerm,
-                    genreId,
-                    directorId,
-                    sortOrder),
+                Movies = result.Movies,
 
                 Genres = await _movieService.GetGenresAsync(),
 
-                Directors = await _movieService.GetDirectorsAsync()
+                Directors = await _movieService.GetDirectorsAsync(),
+
+                CurrentPage = page,
+                PageSize = pageSize,
+                TotalMovies = result.TotalMovies
             };
 
             return View(model);

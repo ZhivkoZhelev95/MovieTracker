@@ -4,6 +4,14 @@
     ViewData["Title"] = "My Movies";
     bool isAdmin = User.IsInRole("Administrator");
     bool isAuthenticated = User.Identity?.IsAuthenticated == true;
+
+    int firstMovie = Model.TotalMovies == 0
+        ? 0
+        : (Model.CurrentPage - 1) * Model.PageSize + 1;
+
+    int lastMovie = Math.Min(
+        Model.CurrentPage * Model.PageSize,
+        Model.TotalMovies);
 }
 
 <div class="d-flex justify-content-between align-items-center mb-4">
@@ -131,7 +139,7 @@
 </div>
 
 <p class="text-secondary mb-3">
-    Showing @Model.Movies.Count movie(s)
+    Showing @firstMovie - @lastMovie of @Model.TotalMovies movie(s)
 </p>
 
 @if (!Model.Movies.Any())
@@ -261,4 +269,92 @@ else
         }
 
     </div>
+
+    @if (Model.TotalPages > 1)
+    {
+        <nav class="mt-5" aria-label="Movie pagination">
+
+            <ul class="pagination justify-content-center flex-wrap gap-1">
+
+                @if (Model.HasPreviousPage)
+                {
+                    <li class="page-item">
+                        <a class="page-link bg-black text-light border-secondary"
+                           asp-action="Index"
+                           asp-route-page="@(Model.CurrentPage - 1)"
+                           asp-route-searchTerm="@Model.SearchTerm"
+                           asp-route-genreId="@Model.GenreId"
+                           asp-route-directorId="@Model.DirectorId"
+                           asp-route-sortOrder="@Model.SortOrder">
+                            &laquo; Previous
+                        </a>
+                    </li>
+                }
+                else
+                {
+                    <li class="page-item disabled">
+                        <span class="page-link bg-dark text-secondary border-secondary">
+                            &laquo; Previous
+                        </span>
+                    </li>
+                }
+
+                @for (int i = 1; i <= Model.TotalPages; i++)
+                {
+                    if (i == Model.CurrentPage)
+                    {
+                        <li class="page-item active">
+                            <span class="page-link bg-danger border-danger text-white"
+                                  aria-current="page">
+                                @i
+                            </span>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="page-item">
+                            <a class="page-link bg-black text-light border-secondary"
+                               asp-action="Index"
+                               asp-route-page="@i"
+                               asp-route-searchTerm="@Model.SearchTerm"
+                               asp-route-genreId="@Model.GenreId"
+                               asp-route-directorId="@Model.DirectorId"
+                               asp-route-sortOrder="@Model.SortOrder">
+                                @i
+                            </a>
+                        </li>
+                    }
+                }
+
+                @if (Model.HasNextPage)
+                {
+                    <li class="page-item">
+                        <a class="page-link bg-black text-light border-secondary"
+                           asp-action="Index"
+                           asp-route-page="@(Model.CurrentPage + 1)"
+                           asp-route-searchTerm="@Model.SearchTerm"
+                           asp-route-genreId="@Model.GenreId"
+                           asp-route-directorId="@Model.DirectorId"
+                           asp-route-sortOrder="@Model.SortOrder">
+                            Next &raquo;
+                        </a>
+                    </li>
+                }
+                else
+                {
+                    <li class="page-item disabled">
+                        <span class="page-link bg-dark text-secondary border-secondary">
+                            Next &raquo;
+                        </span>
+                    </li>
+                }
+
+            </ul>
+
+            <p class="text-center text-secondary">
+                Page @Model.CurrentPage of @Model.TotalPages
+            </p>
+
+        </nav>
+    }
 }

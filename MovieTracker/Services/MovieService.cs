@@ -23,11 +23,13 @@ namespace MovieTracker.Services
                 .ToListAsync();
         }
 
-        public async Task<List<Movie>> GetFilteredAsync(
+        public async Task<(List<Movie> Movies, int TotalMovies)> GetFilteredAsync(
             string? searchTerm,
             int? genreId,
             int? directorId,
-            string? sortOrder)
+            string? sortOrder,
+            int page,
+            int pageSize)
         {
             var query = _context.Movies
                 .AsNoTracking()
@@ -55,7 +57,16 @@ namespace MovieTracker.Services
                     m.DirectorId == directorId.Value);
             }
 
-            query = sortOrder switch
+            int totalMovies = await query.CountAsync();
+
+            pageSize = Math.Clamp(pageSize, 1, 100);
+
+            int totalPages = Math.Max(1,
+                (int)Math.Ceiling((double)totalMovies / pageSize));
+
+            page = Math.Clamp(page, 1, totalPages);
+
+            var sortedQuery = sortOrder switch
             {
                 "title_desc" => query.OrderByDescending(m => m.Title),
 
@@ -70,7 +81,13 @@ namespace MovieTracker.Services
                 _ => query.OrderBy(m => m.Title)
             };
 
-            return await query.ToListAsync();
+            var movies = await sortedQuery
+                .ThenBy(m => m.Id)
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .ToListAsync();
+
+            return (movies, totalMovies);
         }
 
         public async Task<Movie?> GetByIdAsync(int id)
