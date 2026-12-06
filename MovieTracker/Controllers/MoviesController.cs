@@ -3,16 +3,21 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using MovieTracker.Models;
 using MovieTracker.Services.Interfaces;
+using System.Security.Claims;
 
 namespace MovieTracker.Controllers
 {
     public class MoviesController : Controller
     {
         private readonly IMovieService _movieService;
+        private readonly IReviewService _reviewService;
 
-        public MoviesController(IMovieService movieService)
+        public MoviesController(
+            IMovieService movieService,
+            IReviewService reviewService)
         {
             _movieService = movieService;
+            _reviewService = reviewService;
         }
 
         public async Task<IActionResult> Index()
@@ -140,6 +145,24 @@ namespace MovieTracker.Controllers
             {
                 return NotFound();
             }
+
+            var reviews = await _reviewService.GetByMovieIdAsync(id);
+
+            ViewBag.Reviews = reviews;
+
+            string? userId = User.FindFirstValue(
+                ClaimTypes.NameIdentifier);
+
+            ViewBag.CurrentUserId = userId;
+
+            ViewBag.HasReviewed = userId != null &&
+                await _reviewService.ExistsAsync(userId, id);
+
+            ViewBag.AverageRating = reviews.Any()
+                ? reviews.Average(r => r.Rating)
+                : 0.0;
+
+            ViewBag.ReviewCount = reviews.Count;
 
             return View(movie);
         }
