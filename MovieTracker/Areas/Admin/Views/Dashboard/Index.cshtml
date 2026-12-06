@@ -1,23 +1,99 @@
-﻿@{
+﻿@model MovieTracker.Models.ViewModels.DashboardViewModel
+
+@{
     ViewData["Title"] = "Admin Dashboard";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<div class="container py-5">
+<div class="container py-4">
 
     <h1 class="display-5 fw-bold text-danger mb-3">
         Administrator Dashboard
     </h1>
 
     <p class="lead text-secondary">
-        Welcome to the MovieTracker administration panel.
+        MovieTracker administration overview.
     </p>
 
-    <hr class="border-secondary" />
+    <hr class="border-secondary mb-4" />
+
+    <div class="row g-4 mb-5">
+
+        <div class="col-md-6 col-lg-3">
+            <div class="card bg-black text-light border-secondary h-100 text-center p-4">
+                <h2>🎬</h2>
+                <h2 class="display-5 fw-bold text-danger">
+                    @Model.TotalMovies
+                </h2>
+                <p class="text-secondary mb-0">Total Movies</p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="card bg-black text-light border-secondary h-100 text-center p-4">
+                <h2>👥</h2>
+                <h2 class="display-5 fw-bold text-info">
+                    @Model.TotalUsers
+                </h2>
+                <p class="text-secondary mb-0">Registered Users</p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="card bg-black text-light border-secondary h-100 text-center p-4">
+                <h2>⭐</h2>
+                <h2 class="display-5 fw-bold text-warning">
+                    @Model.TotalReviews
+                </h2>
+                <p class="text-secondary mb-0">Total Reviews</p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="card bg-black text-light border-secondary h-100 text-center p-4">
+                <h2>📋</h2>
+                <h2 class="display-5 fw-bold text-success">
+                    @Model.TotalWatchlistEntries
+                </h2>
+                <p class="text-secondary mb-0">Watchlist Entries</p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card bg-black text-light border-secondary h-100 text-center p-4">
+                <h2>✅</h2>
+                <h2 class="display-5 fw-bold text-success">
+                    @Model.TotalWatchedMovies
+                </h2>
+                <p class="text-secondary mb-0">Watched Entries</p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card bg-black text-light border-secondary h-100 text-center p-4">
+                <h2>🎭</h2>
+                <h2 class="display-5 fw-bold text-warning">
+                    @Model.TotalGenres
+                </h2>
+                <p class="text-secondary mb-0">Genres</p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card bg-black text-light border-secondary h-100 text-center p-4">
+                <h2>🎥</h2>
+                <h2 class="display-5 fw-bold text-info">
+                    @Model.TotalDirectors
+                </h2>
+                <p class="text-secondary mb-0">Directors</p>
+            </div>
+        </div>
+
+    </div>
 
     <div class="card bg-black text-light border-secondary p-4">
 
-        <h3>Movie Management</h3>
+        <h3 class="fw-bold mb-3">Movie Management</h3>
 
         <p class="text-secondary">
             Manage the MovieTracker movie collection.

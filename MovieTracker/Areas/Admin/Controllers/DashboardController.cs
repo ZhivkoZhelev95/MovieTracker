@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using MovieTracker.Services.Interfaces;
 
 namespace MovieTracker.Areas.Admin.Controllers
 {
@@ -7,9 +8,18 @@ namespace MovieTracker.Areas.Admin.Controllers
     [Authorize(Roles = "Administrator")]
     public class DashboardController : Controller
     {
-        public IActionResult Index()
+        private readonly IDashboardService _dashboardService;
+
+        public DashboardController(IDashboardService dashboardService)
         {
-            return View();
+            _dashboardService = dashboardService;
+        }
+
+        public async Task<IActionResult> Index()
+        {
+            var statistics = await _dashboardService.GetStatisticsAsync();
+
+            return View(statistics);
         }
     }
 }
