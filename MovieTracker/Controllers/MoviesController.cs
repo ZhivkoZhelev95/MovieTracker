@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using MovieTracker.Models;
+using MovieTracker.Models.ViewModels;
 using MovieTracker.Services.Interfaces;
 using System.Security.Claims;
 
@@ -20,11 +21,32 @@ namespace MovieTracker.Controllers
             _reviewService = reviewService;
         }
 
-        public async Task<IActionResult> Index()
+        [HttpGet]
+        public async Task<IActionResult> Index(
+            string? searchTerm,
+            int? genreId,
+            int? directorId,
+            string? sortOrder)
         {
-            var movies = await _movieService.GetAllAsync();
+            var model = new MovieFilterViewModel
+            {
+                SearchTerm = searchTerm,
+                GenreId = genreId,
+                DirectorId = directorId,
+                SortOrder = sortOrder ?? "title_asc",
 
-            return View(movies);
+                Movies = await _movieService.GetFilteredAsync(
+                    searchTerm,
+                    genreId,
+                    directorId,
+                    sortOrder),
+
+                Genres = await _movieService.GetGenresAsync(),
+
+                Directors = await _movieService.GetDirectorsAsync()
+            };
+
+            return View(model);
         }
 
         [Authorize(Roles = "Administrator")]

@@ -1,4 +1,4 @@
-﻿@model IEnumerable<MovieTracker.Models.Movie>
+﻿@model MovieTracker.Models.ViewModels.MovieFilterViewModel
 
 @{
     ViewData["Title"] = "My Movies";
@@ -22,30 +22,148 @@
     }
 </div>
 
-@if (!Model.Any())
+<div class="card bg-black text-light border-secondary shadow mb-4">
+
+    <div class="card-body p-4">
+
+        <h4 class="fw-bold mb-3">Search and Filter Movies</h4>
+
+        <form asp-controller="Movies"
+              asp-action="Index"
+              method="get">
+
+            <div class="row g-3">
+
+                <div class="col-12">
+                    <label asp-for="SearchTerm" class="form-label">
+                        Search Movies
+                    </label>
+
+                    <input asp-for="SearchTerm"
+                           class="form-control bg-dark text-light border-secondary"
+                           placeholder="Search by movie title..." />
+                </div>
+
+                <div class="col-md-4">
+
+                    <label asp-for="GenreId" class="form-label">
+                        Genre
+                    </label>
+
+                    <select asp-for="GenreId"
+                            class="form-select bg-dark text-light border-secondary">
+
+                        <option value="">All Genres</option>
+
+                        @foreach (var genre in Model.Genres)
+                        {
+                            <option value="@genre.Id">
+                                @genre.Name
+                            </option>
+                        }
+
+                    </select>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <label asp-for="DirectorId" class="form-label">
+                        Director
+                    </label>
+
+                    <select asp-for="DirectorId"
+                            class="form-select bg-dark text-light border-secondary">
+
+                        <option value="">All Directors</option>
+
+                        @foreach (var director in Model.Directors)
+                        {
+                            <option value="@director.Id">
+                                @director.Name
+                            </option>
+                        }
+
+                    </select>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <label asp-for="SortOrder" class="form-label">
+                        Sort By
+                    </label>
+
+                    <select asp-for="SortOrder"
+                            class="form-select bg-dark text-light border-secondary">
+
+                        <option value="title_asc">Title A-Z</option>
+                        <option value="title_desc">Title Z-A</option>
+                        <option value="year_desc">Newest First</option>
+                        <option value="year_asc">Oldest First</option>
+                        <option value="rating_desc">Highest Rating</option>
+                        <option value="rating_asc">Lowest Rating</option>
+
+                    </select>
+
+                </div>
+
+                <div class="col-12 d-flex gap-2 flex-wrap">
+
+                    <button type="submit" class="btn btn-danger">
+                        Search &amp; Filter
+                    </button>
+
+                    <a asp-controller="Movies"
+                       asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        Clear Filters
+                    </a>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<p class="text-secondary mb-3">
+    Showing @Model.Movies.Count movie(s)
+</p>
+
+@if (!Model.Movies.Any())
 {
-    <div class="alert alert-secondary text-center">
-        <h4>Your collection is empty!</h4>
+    <div class="alert alert-secondary text-center py-4">
+
+        <h4>No movies found!</h4>
+
+        <p>
+            Try changing your search term or clearing your filters.
+        </p>
+
+        <a asp-controller="Movies"
+           asp-action="Index"
+           class="btn btn-outline-dark">
+            Clear Filters
+        </a>
 
         @if (isAdmin)
         {
-            <p>Start building your movie collection today.</p>
-
             <a asp-action="Create" class="btn btn-danger">
-                Add Your First Movie
+                + Add Movie
             </a>
         }
-        else
-        {
-            <p>There are currently no movies available.</p>
-        }
+
     </div>
 }
 else
 {
     <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-xl-5 g-3">
 
-        @foreach (var movie in Model)
+        @foreach (var movie in Model.Movies)
         {
             <div class="col">
 

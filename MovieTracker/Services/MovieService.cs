@@ -23,6 +23,56 @@ namespace MovieTracker.Services
                 .ToListAsync();
         }
 
+        public async Task<List<Movie>> GetFilteredAsync(
+            string? searchTerm,
+            int? genreId,
+            int? directorId,
+            string? sortOrder)
+        {
+            var query = _context.Movies
+                .AsNoTracking()
+                .Include(m => m.Genre)
+                .Include(m => m.Director)
+                .AsQueryable();
+
+            if (!string.IsNullOrWhiteSpace(searchTerm))
+            {
+                searchTerm = searchTerm.Trim();
+
+                query = query.Where(m =>
+                    m.Title.Contains(searchTerm));
+            }
+
+            if (genreId.HasValue)
+            {
+                query = query.Where(m =>
+                    m.GenreId == genreId.Value);
+            }
+
+            if (directorId.HasValue)
+            {
+                query = query.Where(m =>
+                    m.DirectorId == directorId.Value);
+            }
+
+            query = sortOrder switch
+            {
+                "title_desc" => query.OrderByDescending(m => m.Title),
+
+                "year_asc" => query.OrderBy(m => m.ReleaseYear),
+
+                "year_desc" => query.OrderByDescending(m => m.ReleaseYear),
+
+                "rating_asc" => query.OrderBy(m => m.Rating),
+
+                "rating_desc" => query.OrderByDescending(m => m.Rating),
+
+                _ => query.OrderBy(m => m.Title)
+            };
+
+            return await query.ToListAsync();
+        }
+
         public async Task<Movie?> GetByIdAsync(int id)
         {
             return await _context.Movies
@@ -41,7 +91,6 @@ namespace MovieTracker.Services
                 ReleaseYear = movie.ReleaseYear,
                 Rating = movie.Rating,
                 ImageUrl = movie.ImageUrl,
-                
                 GenreId = movie.GenreId,
                 DirectorId = movie.DirectorId
             };
@@ -64,7 +113,6 @@ namespace MovieTracker.Services
             existingMovie.ReleaseYear = movie.ReleaseYear;
             existingMovie.Rating = movie.Rating;
             existingMovie.ImageUrl = movie.ImageUrl;
-            
             existingMovie.GenreId = movie.GenreId;
             existingMovie.DirectorId = movie.DirectorId;
 

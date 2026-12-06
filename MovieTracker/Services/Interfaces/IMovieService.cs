@@ -6,6 +6,12 @@ namespace MovieTracker.Services.Interfaces
     {
         Task<List<Movie>> GetAllAsync();
 
+        Task<List<Movie>> GetFilteredAsync(
+            string? searchTerm,
+            int? genreId,
+            int? directorId,
+            string? sortOrder);
+
         Task<Movie?> GetByIdAsync(int id);
 
         Task CreateAsync(Movie movie);
