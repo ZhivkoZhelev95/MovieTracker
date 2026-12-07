@@ -108,9 +108,13 @@
     </header>
 
     <div class="container">
-        <main role="main" class="pb-4">
-            @RenderBody()
-        </main>
+    <main role="main" class="pb-4">
+
+        <partial name="~/Views/Shared/_Notifications.cshtml" />
+
+        @RenderBody()
+
+    </main>
     </div>
 
     <footer class="border-top border-secondary text-secondary py-3 mt-5">

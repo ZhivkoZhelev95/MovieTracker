@@ -31,7 +31,18 @@ namespace MovieTracker.Controllers
         {
             string userId = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
 
-            await watchlistService.AddAsync(userId, movieId);
+            bool success = await watchlistService.AddAsync(userId, movieId);
+
+            if (success)
+            {
+                TempData["SuccessMessage"] =
+                    "Movie added to your watchlist successfully!";
+            }
+            else
+            {
+                TempData["ErrorMessage"] =
+                    "Unable to add movie. It may already be in your watchlist or no longer exist.";
+            }
 
             return RedirectToAction(nameof(Index));
         }
@@ -42,7 +53,18 @@ namespace MovieTracker.Controllers
         {
             string userId = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
 
-            await watchlistService.RemoveAsync(userId, movieId);
+            bool success = await watchlistService.RemoveAsync(userId, movieId);
+
+            if (success)
+            {
+                TempData["SuccessMessage"] =
+                    "Movie removed from your watchlist successfully!";
+            }
+            else
+            {
+                TempData["ErrorMessage"] =
+                    "This movie was not found in your watchlist.";
+            }
 
             return RedirectToAction(nameof(Index));
         }
@@ -53,7 +75,18 @@ namespace MovieTracker.Controllers
         {
             string userId = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
 
-            await watchlistService.ToggleWatchedAsync(userId, movieId);
+            bool success = await watchlistService.ToggleWatchedAsync(userId, movieId);
+
+            if (success)
+            {
+                TempData["SuccessMessage"] =
+                    "Movie watched status updated successfully!";
+            }
+            else
+            {
+                TempData["ErrorMessage"] =
+                    "Unable to update the watched status.";
+            }
 
             return RedirectToAction(nameof(Index));
         }
