@@ -1,0 +1,107 @@
+﻿@model MovieTracker.Models.Movie
+
+@{
+    bool isAdmin = User.IsInRole("Administrator");
+    bool isAuthenticated = User.Identity?.IsAuthenticated == true;
+}
+
+<div class="col">
+
+    <div class="card bg-black text-light border-secondary h-100 shadow">
+
+        @if (!string.IsNullOrEmpty(Model.ImageUrl))
+        {
+            <img src="@Model.ImageUrl"
+                 class="card-img-top"
+                 alt="@Model.Title"
+                 style="height: 250px; object-fit: cover;" />
+        }
+        else
+        {
+            <div class="bg-secondary d-flex align-items-center justify-content-center"
+                 style="height: 250px;">
+                <span class="fs-1">🎬</span>
+            </div>
+        }
+
+        <div class="card-body">
+
+            <h5 class="card-title fw-bold">
+                @Model.Title
+            </h5>
+
+            <p class="text-secondary mb-2">
+                @Model.ReleaseYear
+            </p>
+
+            <p class="mb-2">
+                <strong>Genre:</strong> @Model.Genre?.Name
+            </p>
+
+            <p class="mb-2">
+                <strong>Director:</strong> @Model.Director?.Name
+            </p>
+
+            <p class="mb-2">
+                ⭐ <strong>Rating:</strong> @Model.Rating / 10
+            </p>
+
+        </div>
+
+        <div class="card-footer bg-black border-secondary d-flex flex-column gap-2 p-2">
+
+            <a asp-area=""
+               asp-controller="Movies"
+               asp-action="Details"
+               asp-route-id="@Model.Id"
+               class="btn btn-outline-info btn-sm">
+                Details
+            </a>
+
+            @if (isAuthenticated)
+            {
+                <form asp-area=""
+                      asp-controller="Watchlist"
+                      asp-action="Add"
+                      method="post">
+
+                    <input type="hidden"
+                           name="movieId"
+                           value="@Model.Id" />
+
+                    <button type="submit"
+                            class="btn btn-outline-success btn-sm w-100">
+                        + Watchlist
+                    </button>
+
+                </form>
+            }
+
+            @if (isAdmin)
+            {
+                <div class="d-flex gap-1">
+
+                    <a asp-area=""
+                       asp-controller="Movies"
+                       asp-action="Edit"
+                       asp-route-id="@Model.Id"
+                       class="btn btn-outline-warning btn-sm flex-fill">
+                        Edit
+                    </a>
+
+                    <a asp-area=""
+                       asp-controller="Movies"
+                       asp-action="Delete"
+                       asp-route-id="@Model.Id"
+                       class="btn btn-outline-danger btn-sm flex-fill">
+                        Delete
+                    </a>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</div>

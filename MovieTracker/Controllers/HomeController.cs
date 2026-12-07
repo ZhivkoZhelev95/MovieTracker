@@ -30,7 +30,7 @@ namespace MovieTracker.Controllers
         {
             Response.StatusCode = 500;
 
-            return View(new ErrorViewModel
+            return View("Error", new ErrorViewModel
             {
                 RequestId = Activity.Current?.Id
                     ?? HttpContext.TraceIdentifier
