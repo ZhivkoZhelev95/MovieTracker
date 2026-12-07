@@ -1,0 +1,29 @@
+﻿@model int
+
+@{
+    ViewData["Title"] = "Something Went Wrong";
+}
+
+<div class="container text-center py-5">
+
+    <div class="display-1 mb-3">⚠️</div>
+
+    <h1 class="display-1 fw-bold text-warning">@Model</h1>
+
+    <h2 class="fw-bold mb-3">
+        Something Went Wrong
+    </h2>
+
+    <p class="text-secondary fs-5 mb-4">
+        We couldn't complete your request.
+        Please return to the homepage and try again.
+    </p>
+
+    <a asp-area=""
+       asp-controller="Home"
+       asp-action="Index"
+       class="btn btn-warning px-4">
+        Back to Home
+    </a>
+
+</div>
